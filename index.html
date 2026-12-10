@@ -283,4 +283,60 @@ html {
 <form class="form" onsubmit="event.preventDefault();window.open('https://wa.me/918248000700?text='+encodeURIComponent('Hello EcoFeasto, I am '+name.value+'. My requirement is: '+message.value),'_blank')"><div class="eyebrow">Quick Enquiry</div><h2>Tell us what you need</h2><label>Name</label><input id="name" required placeholder="Your name"><label>Requirement</label><textarea id="message" required placeholder="Tell us about your packaging requirement"></textarea><button class="btn primary" type="submit">Continue on WhatsApp</button></form></div></section>
 
 <footer class="footer"><div class="wrap footerin"><img src="assets/ecofeasto-logo.png" alt="EcoFeasto-logo-transparent"><div><p><b>EcoFeasto</b> — Good for You, Great for Earth</p><p>Avoid Plastic. Avoid Aluminium. Choose EcoFeasto.</p></div><div><p>8248000700</p><p>ecofeastounit@gmail.com</p></div></div><div class="wrap bottom">© 2026 EcoFeasto. All rights reserved.</div></footer>
-</body></html>
+</body>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Animate sections when they enter the screen
+  const revealItems = document.querySelectorAll(
+    ".section, .product, .benefit, .about-card, .cta, .contactbox, .form"
+  );
+
+  revealItems.forEach(function (item) {
+    item.classList.add("reveal");
+  });
+
+  const observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12
+    }
+  );
+
+  revealItems.forEach(function (item) {
+    observer.observe(item);
+  });
+
+  // Mobile navigation
+  const menu = document.querySelector(".menu");
+  const links = document.querySelector(".links");
+
+  if (menu && links) {
+    menu.addEventListener("click", function () {
+      const isOpen = links.style.display === "flex";
+      links.style.display = isOpen ? "none" : "flex";
+      menu.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    links.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.innerWidth <= 850) {
+          links.style.display = "none";
+          menu.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+  }
+
+});
+</script>
+
+</html>
